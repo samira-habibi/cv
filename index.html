@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samira Portfolio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Navbar */
+.navbar{
+    background:rgba(15,23,42,.85);
+    backdrop-filter:blur(12px);
+    padding:15px 0;
+}
+
+.navbar-brand{
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.nav-link{
+    color:white !important;
+    margin-left:20px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#38bdf8 !important;
+}
+
+/* Hero Section */
+.hero{
+  
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    padding-top:80px;
+    padding-bottom:80px;
+    display:flex;
+    align-items:center;
+    position:relative;
+}
+
+.hero h1{
+    font-size:65px;
+    font-weight:700;
+    line-height:1.2;
+}
+
+.hero span{
+    color:#38bdf8;
+}
+
+.hero p{
+    font-size:18px;
+    opacity:.8;
+    margin:20px 0;
+}
+
+.hero-img{
+    width:100%;
+    max-width:420px;
+    border-radius:30px;
+    box-shadow:0 25px 60px rgba(0,0,0,.5);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* Buttons */
+.btn-custom{
+    background:#38bdf8;
+    color:#fff;
+    padding:14px 28px;
+    border-radius:30px;
+    font-weight:600;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn-custom:hover{
+    background:#0ea5e9;
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* Section Title */
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:42px;
+    font-weight:700;
+}
+
+.section-title p{
+    opacity:.7;
+}
+
+/* Boxes */
+.about-box,
+.contact-box,
+.footer-box{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+/* Projects */
+.projects-section{
+    padding:80px 0;
+}
+
+.project-card{
+    background:rgba(255,255,255,.05);
+    border-radius:25px;
+    overflow:hidden;
+    transition:.4s;
+    border:1px solid rgba(255,255,255,.08);
+    height:100%;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+
+.project-image{
+    height:260px;
+    position:relative;
+    overflow:hidden;
+}
+
+.project-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.project-card:hover img{
+    transform:scale(1.08);
+}
+
+.project-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transition:.4s;
+}
+
+.project-card:hover .project-overlay{
+    opacity:1;
+}
+
+.view-btn{
+    background:#38bdf8;
+    color:white;
+    padding:12px 24px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Project Content */
+.project-content{
+    padding:20px;
+}
+
+/* Skills */
+.skill-card{
+    background:rgba(255,255,255,.05);
+    padding:25px;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+}
+.progress-bar{
+.progress-bar{
+    background:#38bdf8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:black !important;
+    font-size:12px;
+    font-weight:600;
+}
+}
+
+.progress-bar{
+    background:#38bdf8;
+}
+
+/* Contact Form */
+.contact-box input,
+.contact-box textarea{
+    background:rgba(255,255,255,.08);
+    border:none;
+    color:white;
+}
+
+.contact-box input::placeholder,
+.contact-box textarea::placeholder{
+    color:#ddd;
+}
+
+/* Footer */
+footer{
+    padding:40px 0;
+    margin-top:30px;
+}
+
+/* Social Icons */
+.social-icons a{
+    color:white;
+    font-size:22px;
+    margin:0 10px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.social-icons a:hover{
+    color:#38bdf8;
+}
+/* Light Mode */
+body.light-mode{
+background:linear-gradient(135deg,#f8fafc,#e2e8f0,#ffffff);
+color:#111827;
+}
+
+body.light-mode .navbar{
+background:rgba(255,255,255,.85);
+}
+
+body.light-mode .nav-link{
+color:#111827 !important;
+}
+
+body.light-mode .navbar-brand{
+color:#111827 !important;
+}
+
+body.light-mode .about-box,
+body.light-mode .contact-box,
+body.light-mode .footer-box,
+body.light-mode .project-card,
+body.light-mode .skill-card{
+background:rgba(0,0,0,.04);
+border:1px solid rgba(0,0,0,.08);
+color:#111827;
+}
+
+body.light-mode .contact-box input,
+body.light-mode .contact-box textarea{
+background:rgba(0,0,0,.05);
+color:#111827;
+}
+
+body.light-mode .contact-box input::placeholder,
+body.light-mode .contact-box textarea::placeholder{
+color:#555;
+}
+
+body.light-mode .social-icons a{
+color:#111827;
+}
+.social-contact a{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:45px;
+height:45px;
+margin-right:10px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+color:white;
+font-size:22px;
+text-decoration:none;
+transition:.3s;
+}
+
+.social-contact a:hover{
+background:#38bdf8;
+transform:translateY(-5px);
+}
+ 
+body.light-mode .social-contact a{
+background:rgba(0,0,0,.08);
+color:#111827;
+}
+body:not(.light-mode) .text-red{
+    color:#0d0d0d !important;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">Samira</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+<button id="themeToggle" class="btn btn-outline-light ms-3 rounded-pill">
+🌙
+</button>
+</div>
+</div>
+</nav>
+
+<section class="hero container text-center py-5">
+<div class="row justify-content-center">
+<div class="col-lg-8">
+
+<span class="text-info fw-semibold d-inline-block mb-3">Frontend Developer</span>
+
+<h1 style="font-size:64px;font-weight:700;line-height:1.2;">
+Hi, I'm <span>Samira</span>
+</h1>
+
+<h3 class="fw-light mb-4" style="opacity:.9;">
+Clean, modern & responsive web design
+</h3>
+
+<p class="lead" style="opacity:.8;line-height:1.8;">
+I am a frontend developer focused on building simple, fast, and professional websites with great user experience. I love turning ideas into clean and modern digital products.
+</p>
+
+<div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+<a href="#projects" class="btn-custom">View Projects</a>
+<a href="#contact" class="btn btn-outline-light rounded-pill px-4 py-3">Contact Me</a>
+</div>
+
+<div class="mt-5 d-flex justify-content-center gap-4 flex-wrap">
+<div>
+<h4 class="fw-bold">6+</h4>
+<p class="opacity-75 mb-0">Projects</p>
+</div>
+<div>
+<h4 class="fw-bold">6+</h4>
+<p class="opacity-75 mb-0">Skills</p>
+</div>
+<div>
+<h4 class="fw-bold">3+</h4>
+<p class="opacity-75 mb-0">Experience</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="about" class="container py-5">
+<div class="section-title">
+<h2>About Me</h2>
+<p>Get to know me better</p>
+</div>
+<div class="about-box">
+<p>I am a dedicated Frontend Developer specializing in creating responsive and user-friendly websites. My passion is turning ideas into real digital experiences using HTML, CSS, Bootstrap, and JavaScript. I focus on clean UI, smooth interaction, and modern layouts.</p>
+</div>
+</section>
+
+<section id="projects" class="projects-section container">
+<div class="section-title">
+<h2>My Projects</h2>
+<p>Recent works and creative designs</p>
+</div>
+<div class="row g-4">
+<div class="col-lg-4 col-md-6" ><div class="project-card"><div class="project-image"><img src="img/coffe.jpg"><div class="project-overlay"><a href=" https://samira-habibi.github.io/project1/" class="view-btn">View</a></div></div><div class="project-content"><h4>Coffee Shop</h4><p>Modern cafe website design.</p></div></div></div>
+<div class="col-lg-4 col-md-6" ><div class="project-card"><div class="project-image"><img src="img/company.jpg"><div class="project-overlay"><a href="https://samira-habibi.github.io/project3/" class="view-btn">View</a></div></div><div class="project-content"><h4>Business Site</h4><p>Corporate responsive design.</p></div></div></div>
+<div class="col-lg-4 col-md-6" ><div class="project-card"><div class="project-image"><img src="img/lorem.jpg"><div class="project-overlay"><a href=" https://samira-habibi.github.io/project-new/" class="view-btn">View</a></div></div><div class="project-content"><h4>Landing Page</h4><p>Creative landing experience.</p></div></div></div>
+<div class="col-lg-4 col-md-6" ><div class="project-card"><div class="project-image"><img src="img/pink.png"><div class="project-overlay"><a href=" https://samira-habibi.github.io/project2/" class="view-btn">View</a></div></div><div class="project-content"><h4>Portfolio Design</h4><p>Elegant personal website.</p></div></div></div>
+<div class="col-lg-4 col-md-6" ><div class="project-card"><div class="project-image"><img src="img/light.png"><div class="project-overlay"><a href=" https://samira-habibi.github.io/working/" class="view-btn">View</a></div></div><div class="project-content"><h4>Agency Website</h4><p>Professional agency platform.</p></div></div></div>
+<div class="col-lg-4 col-md-6" ><div class="project-card"><div class="project-image"><img src="img/project6.jpg"><div class="project-overlay"><a href="#" class="view-btn">View</a></div></div><div class="project-content"><h4>E-Commerce</h4><p>Online shopping platform.</p></div></div></div>
+</div>
+</section>
+
+<section id="skills" class="container py-5">
+<div class="section-title">
+<h2>My Skills</h2>
+<p>Technologies and tools</p>
+</div>
+<div class="row g-4">
+<div class="col-md-4"><div class="skill-card"><h5>HTML</h5><div class="progress"><div class="progress-bar" style="width:95%"></div><p class="text-red">89%</p></div></div></div>
+<div class="col-md-4"><div class="skill-card"><h5>CSS</h5><div class="progress"><div class="progress-bar" style="width:90%"></div><p class="text-red">89%</p></div></div></div>
+<div class="col-md-4"><div class="skill-card"><h5>Bootstrap</h5><div class="progress"><div class="progress-bar" style="width:95%"></div><p class="text-red">89%</p></div></div></div>
+<div class="col-md-4"><div class="skill-card"><h5>JavaScript</h5><div class="progress"><div class="progress-bar" style="width:75%"></div><p class="text-red">89%</p></div></div></div>
+<div class="col-md-4"><div class="skill-card"><h5>Word</h5><div class="progress"><div class="progress-bar" style="width:85%"></div><p class="text-red">89%</p></div></div></div>
+<div class="col-md-4"><div class="skill-card"><h5>PowerPoint</h5><div class="progress"><div class="progress-bar" style="width:80%"></div><p class="text-red">89%</p></div></div></div>
+</div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="container py-5">
+<div class="section-title">
+<h2>Experience</h2>
+<p>My journey and professional growth</p>
+</div>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="skill-card">
+<h4>Frontend Developer</h4>
+<p><strong>2024 - Present</strong></p>
+<p>Building responsive websites and improving UI/UX for modern web projects.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="skill-card">
+<h4>Web Designer</h4>
+<p><strong>2023 - 2024</strong></p>
+<p>Designed creative layouts and interactive interfaces for business websites.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="skill-card">
+<h4>Freelance Projects</h4>
+<p><strong>2022 - 2023</strong></p>
+<p>Worked with clients to create custom landing pages and portfolio websites.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container py-5">
+<div class="section-title">
+<h2>Contact</h2>
+<p>Get in touch with me</p>
+</div>
+<div class="row g-4">
+
+<!-- Contact Me -->
+<div class="col-lg-5">
+<div class="contact-box h-100">
+<h3>Contact Me</h3>
+<p><strong>Email:</strong> samira.hb.20202gmile.com</p>
+<p><strong>Phone:</strong> +93 792789870</p>
+<p><strong>Location:</strong> Afghanistan</p>
+<p>I am available for freelance work and collaboration.</p>
+<div class="social-contact mt-4">
+<a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+<a href="#" target="_blank"><i class="bi bi-github"></i></a>
+<a href="#" target="_blank"><i class="bi bi-linkedin"></i></a>
+<a href="#" target="_blank"><i class="bi bi-linkedin"></i></a>
+
+</div>
+</div>
+</div>
+
+<!-- Send Message -->
+<div class="col-lg-7">
+<div class="contact-box">
+<h3>Send Message</h3>
+<form>
+<input type="text" class="form-control mb-3" placeholder="Your Name">
+<input type="email" class="form-control mb-3" placeholder="Your Email">
+<textarea class="form-control mb-3" rows="6" placeholder="Your Message"></textarea>
+<button class="btn-custom border-0">Send Message</button>
+</form>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer class="container">
+<div class="footer-box text-center">
+<h4>Samira Portfolio</h4>
+<p>Frontend Developer | Web Designer</p>
+
+<p class="mt-3">© 2026 All Rights Reserved</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+document.body.classList.toggle("light-mode");
+
+if(document.body.classList.contains("light-mode")){
+themeToggle.innerHTML = "☀️";
+}else{
+themeToggle.innerHTML = "🌙";
+}
+});
+</script>
+</body>
+</html>
